@@ -118,7 +118,7 @@ describe('checks that need no pixels', () => {
 
   it('treats a missing photo as critical', async () => {
     for (const photo of [null, undefined, {}]) {
-      expect(await analyzer.analyze(photo as PhotoSource)).toMatchObject({
+      expect(await analyzer.analyze(photo)).toMatchObject({
         ok: false,
         critical: true,
         measured: false,
